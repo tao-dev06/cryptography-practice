@@ -1621,6 +1621,19 @@ button.main,.eyebrow span,.look .hit,.brandgo,a.brandgo,.shift>div:last-child .c
 :host(.large) .body,:host(.large) .equation,:host(.large) .entry label{font-size:18px}
 :host(.large) .question{font-size:18px}
 #reader .unitfoot a{font-size:14px}
+.difficulty{display:inline-flex;flex:none;align-items:center;gap:1px;color:#b86a06;font-style:normal;line-height:1}
+.difficulty small{margin-left:6px;font-size:13px;color:var(--gray);font-weight:500}
+.difficulty svg{display:block;width:15px;height:15px}
+:host(.night) .difficulty{color:#ffc367}
+.item .difficulty{margin-left:auto;gap:0}
+.item .difficulty svg{width:12px;height:12px}
+.item{gap:5px}
+.item span{width:36px}
+.ratingTip{font-size:14px;color:var(--gray);margin:-4px 0 18px}
+@media(min-width:951px){.wrap{grid-template-columns:296px minmax(0,1fr)}}
+@media(min-width:801px) and (max-width:950px){.wrap{grid-template-columns:262px minmax(0,1fr)}}
+@media(max-width:359px){.item{font-size:13px}.eyebrow{gap:6px}}
+@media print{.difficulty{color:#805100!important}}
 article [id],#reader .readunit{scroll-margin-top:calc(var(--bar) + 78px)}
 @media(max-width:1240px){.wrap{width:94%}}
 @media(max-width:800px){
@@ -1652,7 +1665,7 @@ article [id],#reader .readunit{scroll-margin-top:calc(var(--bar) + 78px)}
 <article>
 <div id="begin"><div class="eyebrow">第 2 至 9 章　 /　22 个作业题号</div>
 <h1>密码学期末复习讲义</h1>
-<p class="lead">从字母编号开始，跟着例题学计算。学完后一次做完 43 个自测空，统一核对答案。</p>
+<p class="lead">从字母编号开始，跟着例题学计算。学完后一次做完 43 个自测空，统一核对答案。</p><p class="ratingTip">星越多，手算越难。星级按零基础复习估计，仅评价讲义覆盖的部分。</p>
 <details class="card" id="toolkit"><summary>忘了怎么算？查基础符号和运算</summary><div class="body" id="basics"></div></details>
 <details class="card"><summary>按题号速查公式和解题顺序</summary><div class="body"><div class="gridtable"><table><thead><tr><th>题号</th><th>知识点</th><th>解题提示</th></tr></thead><tbody><tr><td>2-5、2-7、2-9</td><td>古典密码</td><td>A 从 0 开始，模 26。矩阵题将一组字母写成一列。</td></tr><tr><td>3-8、3-10</td><td>DES</td><td>首尾两位定行，中间四位定列。S 盒行列从 0 编号，P 表从 1 编号。</td></tr><tr><td>3-13、3-15</td><td>AES 与 CBC</td><td>AES 前一位十六进制定行，后一位定列。CBC 看哪些明文块用到了出错的密文块。</td></tr><tr><td>4-12、4-13</td><td>公钥加密</td><td>RSA 求 d 用 φ(n)，加密用 n。ElGamal 密文由两项组成。</td></tr><tr><td>4-15、4-17</td><td>椭圆曲线</td><td>不同点与倍点用不同的斜率公式。斜率求出后，先算 x 再算 y。</td></tr><tr><td>4-18、5-13</td><td>密钥管理</td><td>区分文件与会话密钥。门限题用横坐标求权重，用纵坐标做加权和。</td></tr><tr><td>6-11、8-5</td><td>散列与鉴别</td><td>区分输入、摘要和参与方。按发送者、接收者、核对内容读流程。</td></tr><tr><td>7-5、7-6</td><td>ElGamal 签名</td><td>签名第二项用 p−1，验签用 p。签名临时数要独立生成并保密。</td></tr><tr><td>7-11、7-12</td><td>DSA 与 ECDSA</td><td>DSA 区分 p 与 q。ECDSA 区分坐标的模数和基点的阶。</td></tr><tr><td>9-4、9-7、9-8</td><td>流密码</td><td>游程比例除以总段数。寄存器先读旧状态，左端输出，右端补入。</td></tr></tbody></table></div></div></details><details class="card"><summary>复习前先看这 5 处易错点</summary><div class="body"><div class="gridtable"><table><thead><tr><th>题号</th><th>核对结果与取值说明</th></tr></thead><tbody><tr><td>3-8</td><td>S3 查第 3 列，S5 查第 14 列。作业的最终输出正确。</td></tr><tr><td>3-10</td><td>题干有 11 个 5。此处跟随解答，用 12 个 5 表示 48 位轮密钥。</td></tr><tr><td>3-15</td><td>传输时若一位出错，下一明文块只有对应的一位出错。</td></tr><tr><td>5-13</td><td>按作业解答的多项式 13 + 10x + 2x² 计算。题干前列系数与之不一致。</td></tr><tr><td>9-4</td><td>长度 1 的游程有 7 段，共 12 段。7×1 + 3×2 + 2×3 = 19。</td></tr></tbody></table></div></div></details><p class="unitfoot">依据老师的两份作业整理。4-13、6-11、7-6、8-5 仅覆盖标明的内容。小参数只用于课堂手算。</p></div>
 <div id="reader"></div>
@@ -2731,15 +2744,28 @@ let saved={values:[],graded:false}, view='',inspecting=false
 const store=()=>{try{localStorage.setItem(key,JSON.stringify(saved))}catch{one('#storage').textContent='当前窗口无法保存草稿，关闭前请复制作答。'}}
 try{const z=JSON.parse(localStorage.getItem(key));if(Array.isArray(z?.values))saved=z}catch{}
 let nav='<a class="item" href="#begin"><span>00</span> 运算基础</a>',read='',paper='',g=0
+const difficulty={
+ '2-5':1,'2-7':2,'2-9':4,
+ '3-8':2,'3-10':3,'3-13':1,'3-15':2,
+ '4-12':4,'4-13':2,'4-15':4,'4-17':5,'4-18':1,
+ '5-13':4,'6-11':2,'7-5':3,'7-6':2,'7-11':4,'7-12':5,
+ '8-5':2,'9-4':3,'9-7':3,'9-8':3
+}
+function stars(no,withText=false){
+ const n=difficulty[no],level=['','非常简单','简单','中等','困难','非常困难'][n]
+ const label='参考难度 '+n+' 星（满分 5 星），'+level
+ const star='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.4 15.25 8 22.6 9.06 17.3 14.24 18.55 21.56 12 18.1 5.45 21.56 6.7 14.24 1.4 9.06 8.75 8Z"/></svg>'
+ return '<i class="difficulty" role="img" title="'+label+'" aria-label="'+label+'">'+star.repeat(n)+(withText?'<small>'+level+'</small>':'')+'</i>'
+}
 const tasks=[]
 L.forEach((l,i)=>{
  const no=l.no,c=+no[0],anchor='l'+no
  {
   if(g!==c){nav+='<h3>第 '+c+' 章　'+chapters[c]+'</h3>';g=c}
-  nav+='<a href="#'+anchor+'" class="item"><span>'+no+'</span>'+names[i]+'</a>'
-  read+='<section class="readunit" id="'+anchor+'"><div class="eyebrow"><span>'+no+'</span>'+chapters[c]+(l.limited?'<em>部分讲解</em>':'')+'</div><h2>'+l.title+'</h2><p class="lead">'+l.goal+'</p><div class="question"><small>作业题意</small>'+l.q+'</div><div class="explained">'+l.steps.map((s,k)=>'<h3 class="stitle"><span class="idx">'+(k+1)+'</span>'+s[0]+'</h3><div class="body">'+s[1]+'</div>').join('')+'<div class="resultbox"><strong>本题小结</strong>'+l.answer+'<div class="note">'+l.tip+'</div></div></div><p class="unitfoot">第 '+(i+1)+' / 22 题　 ·　<a class="backlink" href="#t'+no+'">定位本题自测</a></p></section>'
+  nav+='<a href="#'+anchor+'" class="item"><span>'+no+'</span>'+names[i]+stars(no)+'</a>'
+  read+='<section class="readunit" id="'+anchor+'"><div class="eyebrow"><span>'+no+'</span>'+chapters[c]+stars(no,true)+(l.limited?'<em>部分讲解</em>':'')+'</div><h2>'+l.title+'</h2><p class="lead">'+l.goal+'</p><div class="question"><small>作业题意</small>'+l.q+'</div><div class="explained">'+l.steps.map((s,k)=>'<h3 class="stitle"><span class="idx">'+(k+1)+'</span>'+s[0]+'</h3><div class="body">'+s[1]+'</div>').join('')+'<div class="resultbox"><strong>本题小结</strong>'+l.answer+'<div class="note">'+l.tip+'</div></div></div><p class="unitfoot">第 '+(i+1)+' / 22 题　 ·　<a class="backlink" href="#t'+no+'">定位本题自测</a></p></section>'
  }
- paper+='<div class="testgroup" id="t'+no+'"><h3>'+no+'　'+l.title+'<a href="#'+anchor+'">回看讲解 ↑</a>'+'</h3>'
+ paper+='<div class="testgroup" id="t'+no+'"><h3>'+no+'　'+l.title+stars(no)+'<a href="#'+anchor+'">回看讲解 ↑</a>'+'</h3>'
  l.quiz.forEach((q,j)=>{
   const n=tasks.length; tasks.push({no,q,j})
   paper+='<div class="entry" id="e'+n+'"><label for="a'+n+'"><b>'+String(n+1).padStart(2,'0')+'</b>'+q[0]+'</label><input maxlength="100" placeholder="填写答案" id="a'+n+'" spellcheck="false" autocomplete="off"><output hidden id="o'+n+'" for="a'+n+'"></output></div>'
