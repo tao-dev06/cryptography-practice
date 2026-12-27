@@ -1496,8 +1496,6 @@ h2{font-size:20px;letter-spacing:.2px}.plain{color:var(--green);font-size:14px;f
 details.card,.practice,.tips{border-radius:13px;border:1px solid var(--border);background:white;margin-bottom:12px;overflow:hidden}
 summary{display:flex;align-items:center;list-style:none;font-weight:650;line-height:1.55}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"＋";margin-left:auto;padding-left:10px;color:var(--green);font-weight:400;font-size:19px}
-details[open]>summary:after{content:"−"}
 .card>summary{padding:16px 21px;gap:12px}
 .idx{display:inline-flex;background:var(--pale);color:var(--green);align-items:center;justify-content:center;border-radius:50%;width:28px;height:28px;font:600 15px var(--mono);flex:none}
 .card[open]>.title>.idx{background:var(--green);color:white}
@@ -1621,6 +1619,32 @@ button.main,.eyebrow span,.look .hit,.brandgo,a.brandgo,.shift>div:last-child .c
 :host(.large) .body,:host(.large) .equation,:host(.large) .entry label{font-size:18px}
 :host(.large) .question{font-size:18px}
 #reader .unitfoot a{font-size:14px}
+summary>.chevron{flex:none;margin-left:auto;width:20px;height:20px;color:var(--green)}
+details[open]>summary>.chevron{transform:rotate(180deg)}
+@media screen{
+ #begin>.card{margin:0 0 14px;box-shadow:0 2px 4px #173b3010,0 5px 14px #173b3008}
+ #begin>.card>summary{padding-block:15px}
+ .card>summary>.chevron{background:var(--pale);border-radius:50%;width:30px;height:30px;padding:5px}
+ #begin>.card[open]{border-color:color-mix(in srgb,var(--green) 32%,var(--edge))}
+ #begin>.card[open]>summary{color:var(--green);background:color-mix(in srgb,var(--pale) 52%,var(--surface));border-bottom:1px solid var(--line)}
+ .card[open]>summary>.chevron{background:#10695b;color:white}
+ #begin>.card[open]>.body{padding-top:14px}
+ #begin>#toolkit>.body{padding-top:0}
+ .extra>summary{min-height:44px;gap:8px;padding-block:9px}
+ summary:focus-visible{outline:2px solid var(--green);outline-offset:-3px;border-radius:8px}
+ :host(.night) #begin>.card{box-shadow:0 2px 5px #0002,0 5px 14px #0001}
+}
+@media screen and (hover:hover){
+ #begin>.card:has(>summary:hover){border-color:color-mix(in srgb,var(--green) 45%,var(--edge));box-shadow:0 3px 6px #153a2f10,0 7px 18px #153a2f10}
+ .card>summary:hover{color:var(--green);background:var(--wash)}
+ .extra>summary:hover{background:var(--wash)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ summary>.chevron{transition:transform .18s ease,background-color .18s ease,color .18s ease}
+ #begin>.card,.card>summary{transition:box-shadow .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease}
+}
+@media(max-width:560px){#begin>.card>summary{padding:13px 14px}.card>summary>.chevron{width:26px;height:26px;padding:4px}}
+@media print{summary>.chevron{display:none}}
 .difficulty{display:inline-flex;flex:none;align-items:center;gap:1px;color:#b86a06;font-style:normal;line-height:1}
 .difficulty small{margin-left:6px;font-size:13px;color:var(--gray);font-weight:500}
 .difficulty svg{display:block;width:15px;height:15px}
@@ -2776,6 +2800,8 @@ one('#basics').innerHTML=D.intro.map(t=>'<details class="extra"><summary>'+t[0]+
 one('#nav').innerHTML=nav
 one('#reader').innerHTML=read
 one('#paper').innerHTML=paper
+all('details > summary').forEach(row=>row.insertAdjacentHTML('beforeend',
+ '<svg class="chevron" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 9 6.5 6.5L18.5 9"/></svg>'))
 all('.demo').forEach(x=>showFrame(x,0))
 const fields=all('.entry input')
 function record(){
